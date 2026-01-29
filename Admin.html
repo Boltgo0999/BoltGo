@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoltGo</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link href="css/style.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+
+    <!--header section start-->
+    <header class="nav1" data-aos="fade-down">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <span><img src="images/logo.png" class="img-fluid" alt="img"></span>
+                    &nbsp;<span class="bolt" style="color:#C1E222; font-weight:600;">BoltGo</span>
+                </a>
+
+                <!-- Updated Toggler -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav align-items-lg-center mx-auto">
+                        <li class="nav-item"><a class="nav-link pen" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="About_me.html">About us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Product.html">Products</a></li>
+                    </ul>
+
+                    <div class="nav-buttons">
+                        <a class="nav-btn contact-btn" href="Contact.html">Contact</a>
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!--header section end-->
+
+    <!--main section start-->
+
+    <!-- LOGIN -->
+    <div class="loginPage" id="loginScreen">
+        <div class="loginCard">
+            <h2>BoltGo Admin Login</h2>
+            <div class="loginInput"><input id="username" placeholder="Username"></div>
+            <div class="loginInput"><input id="password" type="password" placeholder="Password"></div>
+            <div class="loginButton"><button onclick="validateLogin()">Login</button></div>
+        </div>
+    </div>
+
+    <div class="sidebarToggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <!-- ADMIN -->
+    <div class="panelContainer" id="adminPanel" style="display:none">
+
+        <div class="sidebar">
+            <div class="sidebarLogo">BoltGo</div>
+            <ul>
+                <li onclick="switchPage('dashboard')">Dashboard</li>
+                <li onclick="switchPage('products')">Products</li>
+                <li onclick="switchPage('addProduct')">Add Product</li>
+                <li onclick="switchPage('orders')">Orders</li>
+                <li onclick="switchPage('users')">Users</li>
+                <li onclick="switchPage('settings')">Settings</li>
+                <li onclick="logout()">Logout</li>
+            </ul>
+        </div>
+
+        <div class="mainContent">
+
+            <!-- DASHBOARD -->
+            <div id="dashboard">
+                <div class="topHeader">
+                    <h4>Dashboard</h4>
+                    <input placeholder="Search">
+                </div>
+
+                <div class="cardGrid">
+                    <div class="cardItem">
+                        <h3>Total Cycles</h3>
+                        <p>120</p>
+                    </div>
+                    <div class="cardItem">
+                        <h3>In Stock</h3>
+                        <p>450</p>
+                    </div>
+                    <div class="cardItem">
+                        <h3>Orders Today</h3>
+                        <p>32</p>
+                    </div>
+                    <div class="cardItem">
+                        <h3>Total Users</h3>
+                        <p>980</p>
+                    </div>
+                </div>
+
+                <div class="chartBox">
+                    <h3>Stock Chart</h3>
+                    <canvas id="stockChart"></canvas>
+                </div>
+            </div>
+
+            <!-- PRODUCTS -->
+            <div id="products" style="display:none">
+                <div class="tableBox">
+                    <h2>Products</h2>
+                    <table>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>BoltGo Lite</td>
+                            <td>₹20,000</td>
+                            <td>120</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>BoltGo Pro</td>
+                            <td>₹32,000</td>
+                            <td>80</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>BoltGo Pro Max</td>
+                            <td>₹40,000</td>
+                            <td>50</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>BoltGo PowerPlus</td>
+                            <td>₹52,000</td>
+                            <td>100</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>BoltGo Thunder</td>
+                            <td>₹60,000</td>
+                            <td>30</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ADD PRODUCT -->
+            <div id="addProduct" style="display:none">
+                <div class="formBox">
+                    <h2>Add Product</h2>
+                    <input placeholder="Cycle Name">
+                    <input type="number" placeholder="Price">
+                    <input type="number" placeholder="Stock">
+                    <select>
+                        <option>Category</option>
+                        <option>Electric</option>
+                        <option>Premium</option>
+                    </select>
+                    <button>Add Product</button>
+                </div>
+            </div>
+
+            <!-- ORDERS -->
+            <div id="orders" style="display:none">
+                <div class="tableBox">
+                    <h2>Orders</h2>
+                    <table>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Product</th>
+                            <th>Status</th>
+                        </tr>
+                        <tr>
+                            <td>101</td>
+                            <td>Ravi</td>
+                            <td>BoltGo Pro</td>
+                            <td>Shipped</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- USERS -->
+            <div id="users" style="display:none">
+                <div class="tableBox">
+                    <h2>Users</h2>
+                    <table>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>Aman</td>
+                            <td>aman@gmail.com</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SETTINGS -->
+            <div id="settings" style="display:none">
+                <div class="formBox">
+                    <h2>Settings</h2>
+                    <input placeholder="Admin Name">
+                    <input type="email" placeholder="Admin Email">
+                    <button>Save</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        AOS.init();
+    </script>
+
+
+
+    <script>
+
+        function validateLogin() {
+            if (username.value === "admin" && password.value === "123") {
+                loginScreen.style.display = "none";
+                adminPanel.style.display = "flex";
+            } else alert("Wrong Login!");
+        }
+        function switchPage(page) {
+            document.querySelectorAll(".mainContent > div").forEach(d => d.style.display = "none");
+            document.getElementById(page).style.display = "block";
+            if (innerWidth <= 768) document.querySelector(".sidebar").classList.remove("show");
+        }
+        function toggleSidebar() {
+            document.querySelector(".sidebar").classList.toggle("show");
+        }
+        function logout() { location.reload(); }
+
+        new Chart(stockChart, {
+            type: "bar",
+            data: {
+                labels: ["Lite", "Pro", "Ultra", "X1", "Max"],
+                datasets: [{ data: [120, 80, 45, 200, 150], backgroundColor: "#C1E222" }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    </script>
+
+</body>
+
+</html>
